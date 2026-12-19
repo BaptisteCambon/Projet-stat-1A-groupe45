@@ -22,6 +22,5 @@ for (i in var_keep) {
 data_utile <- data_raw[,var_keep]
 
 # 0 = pas OCDE, 1 = OCDE (on garde uniquement les membres de l'OCDE)
-table(data_utile$OECD)
 data_utile <- data_utile %>% filter(OECD == 1)
 
