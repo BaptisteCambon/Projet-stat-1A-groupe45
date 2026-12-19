@@ -7,4 +7,4 @@
 
 
 ## Utilisation
-1. Ajouter le fichier de données "stu_qqq.rds" dans data/raw/~
+1. Ajouter le fichier de données "stu_qqq.rds" dans ~data/raw/
