@@ -2,7 +2,7 @@
 varnames <- colnames(data_raw)
 
 # Liste des variables possiblement utiles
-var_keep <- c("CNT", "OECD", "STRATUM", "UNIT", "ESCS", "ST004D01T", "IMMIG",
+var_keep <- c("CNT", "OECD", "STRATUM", "ESCS", "ST004D01T", "IMMIG",
              "REPEAT", "GRADE", "ISCEDP", "DISCLIM", "TEACHSUP", "COGACRCO",
              "COGACMCO", "RELATST", "EXPOFA", "EXPO21ST", "FAMCON", "STUDYHMW",
              "SKIPPING", "TARDYSD", "MISSSC", "ANXMAT", "MATHEFF", "MATHEF21",
@@ -20,3 +20,8 @@ for (i in var_keep) {
 
 # On garde un df avec uniquement les var utiles
 data_utile <- data_raw[,var_keep]
+
+# 0 = pas OCDE, 1 = OCDE (on garde uniquement les membres de l'OCDE)
+table(data_utile$OECD)
+data_utile <- data_utile %>% filter(OECD == 1)
+
