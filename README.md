@@ -1,2 +1,9 @@
-# Projet-stat-1A-groupe45
-Projet statistique de première année
+# Projet stats 1A Groupe 45
+
+## Présentation
+
+
+## Fonctionnalités
+
+
+## Utilisation
