@@ -1,1 +1,22 @@
-data_raw
+# Liste de toutes les variables
+varnames <- colnames(data_raw)
+
+# Liste des variables possiblement utiles
+var_keep <- c("CNT", "OECD", "STRATUM", "UNIT", "ESCS", "ST004D01T", "IMMIG",
+             "REPEAT", "GRADE", "ISCEDP", "DISCLIM", "TEACHSUP", "COGACRCO",
+             "COGACMCO", "RELATST", "EXPOFA", "EXPO21ST", "FAMCON", "STUDYHMW",
+             "SKIPPING", "TARDYSD", "MISSSC", "ANXMAT", "MATHEFF", "MATHEF21",
+             "MATHPERS", "MATHPREF", "MATHEASE", "MATHMOT", "GROSAGR",
+             "PERSEVAGR", "STRESAGR", "EXPECEDU", "BELONG", "BULLIED",
+             "FEELSAFE", "SCHRISK", "SCHSUST", "LEARRES", "PROBSELF",
+             "FAMSUPSL", "SDLEFF", "ST347Q01JA", "EFFORT1", "EFFORT2")
+
+# Existe-t-elles ?
+for (i in var_keep) {
+  if (sum(i == varnames) == 0){
+    cat(i) 
+  }
+}
+
+# On garde un df avec uniquement les var utiles
+data_utile <- data_raw[,var_keep]
