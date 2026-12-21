@@ -18,9 +18,11 @@ for (i in var_keep) {
   }
 }
 
-# On garde un df avec uniquement les var utiles
-data_utile <- data_raw[,var_keep]
+# On garde un df avec uniquement les var utiles + scores
+data_utile <- data_raw %>% select(all_of(var_keep), starts_with("PV"))
 
 # 0 = pas OCDE, 1 = OCDE (on garde uniquement les membres de l'OCDE)
 data_utile <- data_utile %>% filter(OECD == 1)
+
+data_utile$CNT <- as.character(as_factor(data_utile$CNT))
 
